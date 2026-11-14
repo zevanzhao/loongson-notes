@@ -24,6 +24,9 @@
 * [内核的编译和使用](tutorials/kernel-compile.md)
 * [龙芯3A6000笔记本-三系统共存操作指南](tutorials/龙芯3A6000笔记本-三系统共存操作指南.md)
 * [国光 UT6500-LA6 3A6000笔记本电脑使用经验](tutorials/GEIT-UT6500-LA6.md)
+* [在 Debian Testing 中使用 7.1.13 内核](tutorials/Debian_testing_with_kernel_7.1.13.md)
+* [编译 Linux 7.1.13 内核并为 loonggpu 打包 DKMS/固件 deb](tutorials/loonggpu-kernel-dkms-7.1.13-构建与打包记录.md)
+* [防止 gdm3 界面下系统自动挂起](tutorials/no_suspend_in_gdm3.md)
 * [AOSC系统更新出错的处理方法](tutorials/AOSC-fix.md)
 
 ## 《汇编语言编程基础：基于Loongarch》学习笔记
