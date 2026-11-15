@@ -164,6 +164,8 @@ sudo rm -f /etc/systemd/system/systemd-suspend.service.d/50-no-freeze-user.conf
 sudo systemctl daemon-reload
 ```
 
+> 这里的 gvfs/FUSE 设置是针对 1.0.2 驱动 + GDM3 的经验。1.0.1 驱动不能使用 GDM3，但也不需要这个特殊设置。
+
 > 注意：本文配套的两个 DKMS deb 都只支持 `< 6.19` 内核。`7.1.13` 需要继续使用源码编译或其他旧包，不要使用这两个新 deb。
 
 对于 `>= 6.19` 的内核，目前只测试过 `7.1.13`。在该内核上，无论是否使用 `loonggpu` 驱动，都无法正常使用挂起功能。
@@ -172,7 +174,7 @@ sudo systemctl daemon-reload
 
 ### 屏幕亮度调节问题
 
-更新固件到 3.5 后，屏幕亮度无法调节；修复显卡驱动和背光链路后恢复。背光需要以下条件：
+屏幕亮度的调节，需要依赖`pwm-loongson`模块。背光需要以下条件：
 
 - 厂商 `loonggpu` 驱动绑定显示控制器 `0000:00:06.1`（`loonggpu-dc`），并注册 `/sys/class/backlight/loonggpu-bl`。
 - 内核启用 `CONFIG_PWM=y` 和 `CONFIG_PWM_LOONGSON=y`（内建），并包含 ACPI PWM3 lookup 补丁。
@@ -230,6 +232,14 @@ sudo reboot
 
 #### loonggpu DKMS 驱动
 
+这两个包的源码来自 AOSC-Tracking 的 loonggpu-kernel-dkms 仓库：
+
+- 仓库：[AOSC-Tracking/loonggpu-kernel-dkms](https://github.com/AOSC-Tracking/loonggpu-kernel-dkms)
+- 1.0.1：分支 [`aosc/v1.0.1-alpha-lnd25.5`](https://github.com/AOSC-Tracking/loonggpu-kernel-dkms/tree/aosc/v1.0.1-alpha-lnd25.5)，commit `e0fd738`
+- 1.0.2：分支 [`aosc/v1.0.2-lnd25.1`](https://github.com/AOSC-Tracking/loonggpu-kernel-dkms/tree/aosc/v1.0.2-lnd25.1)，commit `42e77cb`
+
+1.0.2 分支中关键的补丁是[这个](https://github.com/AOSC-Tracking/loonggpu-kernel-dkms/commit/aaee8cb5d7f879ba4cd2cb268a8591f99735b729)。截至 2026 年 10 月 24 日，已经确认 `aosc/v1.0.1-alpha-lnd25.5` 无法用于 `7.1.13` 内核，需要切换到 `aosc/v1.0.2-lnd25.1` 分支。
+
 | 包 | 源码 | 适用范围 | 依赖 |
 |---|---|---|---|
 | `loonggpu-kernel-dkms_1.0.1-alpha-lnd25.5+rebuild2_loong64.deb` | `aosc/v1.0.1-alpha-lnd25.5` / `e0fd738` | `< 6.19` | 1.0.1 用户态；firmware `>= 1.0.1` |
@@ -240,6 +250,11 @@ sudo reboot
 - 自动把 `loongson` 加入 `/etc/modprobe.d/blacklist.conf`，已存在则不重复添加。
 - 不把 `loonggpu` 加入 initramfs，并会清理旧包留下的相关 initramfs/dracut 配置。
 - 按目标内核 `/boot/config-<kver>` 中的 `CONFIG_CC_VERSION_TEXT` 选择编译器。
+
+| 驱动版本 | GDM3 | gvfs/FUSE 特殊设置 |
+|---|---|---|
+| 1.0.1 | 不能使用 GDM3 | 不需要 |
+| 1.0.2 | 可以使用 GDM3 | 需要 `SYSTEMD_SLEEP_FREEZE_USER_SESSIONS=0` |
 
 这两个包都**不能**用于 `6.19` 及更新的内核。`7.1.13` 仍使用源码编译方式，不要安装这两个 deb。
 
