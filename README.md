@@ -28,6 +28,7 @@
 * [编译 Linux 7.1.13 内核并为 loonggpu 打包 DKMS/固件 deb](tutorials/loonggpu-kernel-dkms-7.1.13-构建与打包记录.md)
 * [防止 gdm3 界面下系统自动挂起](tutorials/no_suspend_in_gdm3.md)
 * [AOSC系统更新出错的处理方法](tutorials/AOSC-fix.md)
+* [龙芯平台 Clash Verge 界面空白与 EGL 报错的解决](tutorials/龙芯平台Clash-Verge界面空白与EGL问题解决.md)
 
 ## 《汇编语言编程基础：基于Loongarch》学习笔记
 * [笔记](./tutorials/loongarch-ASM-notes.md)
