@@ -29,6 +29,7 @@
 * [防止 gdm3 界面下系统自动挂起](tutorials/no_suspend_in_gdm3.md)
 * [AOSC系统更新出错的处理方法](tutorials/AOSC-fix.md)
 * [龙芯平台 Clash Verge 界面空白与 EGL 报错的解决](tutorials/龙芯平台Clash-Verge界面空白与EGL问题解决.md)
+* [CUPS 2.4.21 打印白纸问题：排查、根因与修复](tutorials/CUPS-2.4.21-打印白纸问题-排查与修复教程.md)
 
 ## 《汇编语言编程基础：基于Loongarch》学习笔记
 * [笔记](./tutorials/loongarch-ASM-notes.md)
