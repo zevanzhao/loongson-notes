@@ -30,6 +30,7 @@
 * [AOSC系统更新出错的处理方法](tutorials/AOSC-fix.md)
 * [龙芯平台 Clash Verge 界面空白与 EGL 报错的解决](tutorials/龙芯平台Clash-Verge界面空白与EGL问题解决.md)
 * [CUPS 2.4.21 打印白纸问题：排查、根因与修复](tutorials/CUPS-2.4.21-打印白纸问题-排查与修复教程.md)
+* [OpenCode 2.6.1 LoongArch64 构建与使用](tutorials/opencode-2.6.1-loong64.md) —— TUI、集成终端、内嵌 Web UI、内嵌 ripgrep；[仓库](https://github.com/zevanzhao/opencode/tree/loong64-2.6.1) · [下载](https://github.com/zevanzhao/opencode/releases/tag/v2.6.1-loong64)
 
 ## 《汇编语言编程基础：基于Loongarch》学习笔记
 * [笔记](./tutorials/loongarch-ASM-notes.md)
