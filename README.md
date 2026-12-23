@@ -32,6 +32,7 @@
 * [CUPS 2.4.21 打印白纸问题：排查、根因与修复](tutorials/CUPS-2.4.21-打印白纸问题-排查与修复教程.md)
 * [OpenCode 2.6.1 LoongArch64 构建与使用](tutorials/opencode-2.6.1-loong64.md) —— TUI、集成终端、内嵌 Web UI、内嵌 ripgrep；[仓库](https://github.com/zevanzhao/opencode/tree/loong64-2.6.1) · [下载](https://github.com/zevanzhao/opencode/releases/tag/v2.6.1-loong64)
 * [Chatbox 1.25.1 LoongArch64 构建与使用](tutorials/chatbox-1.25.1-loong64.md) —— Electron 原生构建，含知识库/RAG、语音输入；[仓库](https://github.com/zevanzhao/chatbox/tree/loong64-1.25.1) · [下载](https://github.com/zevanzhao/chatbox/releases/tag/v1.25.1-loong64)
+* [DeepSeek Harness 0.3.0-rc.4 LoongArch64 构建与使用](tutorials/deepseek-harness-0.3.0-rc.4-loong64.md) —— CLI/Web + Electron Desktop，支持 Agent、Web UI、Office 文档；[仓库](https://github.com/zevanzhao/deepseek-harness/tree/loong64-dsh-v0.3.0-rc.4-desktop) · [CLI/Web 下载](https://github.com/zevanzhao/deepseek-harness/releases/tag/v0.3.0-rc.4-loong64) · [Desktop 下载](https://github.com/zevanzhao/deepseek-harness/releases/tag/v0.3.0-rc.4-loong64-desktop)
 
 ## 《汇编语言编程基础：基于Loongarch》学习笔记
 * [笔记](./tutorials/loongarch-ASM-notes.md)
